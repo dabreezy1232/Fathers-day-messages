@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Father's Day ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b,#334155);
+    min-height:100vh;
+    color:white;
+}
+
+.hero{
+    text-align:center;
+    padding:60px 20px 30px;
+}
+
+.hero h1{
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+.hero p{
+    opacity:0.9;
+    max-width:700px;
+    margin:auto;
+}
+
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:auto;
+    padding-bottom:50px;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:20px;
+    padding:25px;
+    margin-bottom:25px;
+    box-shadow:0 8px 30px rgba(0,0,0,0.3);
+}
+
+.card h2{
+    color:#fbbf24;
+    margin-bottom:15px;
+}
+
+.message-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+}
+
+.message-box textarea{
+    width:100%;
+    min-height:130px;
+    border:none;
+    border-radius:15px;
+    padding:15px;
+    resize:vertical;
+    font-size:15px;
+    outline:none;
+}
+
+.message-box label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+button{
+    width:100%;
+    background:#fbbf24;
+    color:#111827;
+    border:none;
+    padding:15px;
+    border-radius:15px;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+.output{
+    margin-top:30px;
+}
+
+.saved-message{
+    background:rgba(255,255,255,0.08);
+    border-left:5px solid #fbbf24;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:15px;
+    white-space:pre-wrap;
+}
+
+.footer{
+    text-align:center;
+    padding:30px;
+    opacity:0.8;
+}
+
+.success{
+    display:none;
+    background:#16a34a;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:20px;
+    text-align:center;
+    font-weight:600;
+}
+
+@media(min-width:768px){
+    .message-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .hero h1{
+        font-size:4rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+    <h1>👔 Happy Father's Day</h1>
+    <p>
+        Celebrate the amazing fathers in our lives. Leave your heartfelt messages below.
+        You can fill up to five special messages.
+    </p>
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Leave Your Messages ❤️</h2>
+
+        <div class="success" id="successMsg">
+            Your Father's Day messages have been saved successfully!
+        </div>
+
+        <div class="message-grid">
+
+            <div class="message-box">
+                <label>Message 1</label>
+                <textarea id="msg1" placeholder="Write your message..."></textarea>
+            </div>
+
+            <div class="message-box">
+                <label>Message 2</label>
+                <textarea id="msg2" placeholder="Write your message..."></textarea>
+            </div>
+
+            <div class="message-box">
+                <label>Message 3</label>
+                <textarea id="msg3" placeholder="Write your message..."></textarea>
+            </div>
+
+            <div class="message-box">
+                <label>Message 4</label>
+                <textarea id="msg4" placeholder="Write your message..."></textarea>
+            </div>
+
+            <div class="message-box">
+                <label>Message 5</label>
+                <textarea id="msg5" placeholder="Write your message..."></textarea>
+            </div>
+
+        </div>
+
+        <br>
+
+        <button onclick="saveMessages()">
+            Save Father's Day Messages
+        </button>
+
+    </div>
+
+    <div class="card output">
+        <h2>Saved Messages</h2>
+        <div id="displayMessages"></div>
+    </div>
+
+</div>
+
+<div class="footer">
+    Made with ❤️ for Father's Day
+</div>
+
+<script>
+
+function saveMessages(){
+
+    const messages = [
+        document.getElementById("msg1").value,
+        document.getElementById("msg2").value,
+        document.getElementById("msg3").value,
+        document.getElementById("msg4").value,
+        document.getElementById("msg5").value
+    ];
+
+    localStorage.setItem(
+        "fathersDayMessages",
+        JSON.stringify(messages)
+    );
+
+    document.getElementById("successMsg").style.display = "block";
+
+    loadMessages();
+
+    window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: "smooth"
+    });
+}
+
+function loadMessages(){
+
+    const saved =
+        JSON.parse(
+            localStorage.getItem("fathersDayMessages")
+        ) || [];
+
+    const display =
+        document.getElementById("displayMessages");
+
+    display.innerHTML = "";
+
+    saved.forEach((msg,index)=>{
+
+        if(msg.trim() !== ""){
+
+            display.innerHTML += `
+                <div class="saved-message">
+                    <strong>Message ${index+1}</strong><br><br>
+                    ${msg}
+                </div>
+            `;
+        }
+
+    });
+
+}
+
+loadMessages();
+
+</script>
+
+</body>
+</html>
